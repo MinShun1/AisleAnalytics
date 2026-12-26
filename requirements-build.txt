@@ -1,0 +1,11 @@
+# Offline rebuild of statistics and ML results (scripts/build_artifacts.py).
+# Versions pinned to the set that best reproduces the notebook's outputs.
+-r requirements.txt
+scipy==1.15.3
+statsmodels==0.14.6
+scikit-posthocs==0.17.1
+scikit-learn==1.6.1
+imbalanced-learn==0.13.0
+xgboost==2.1.4
+catboost==1.2.10
+joblib==1.6.0

@@ -1,0 +1,3 @@
+# Tests (the statistics tests need the build stack).
+-r requirements-build.txt
+pytest==9.2.0

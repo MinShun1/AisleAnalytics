@@ -1,0 +1,51 @@
+# Aisle Analytics: Sky White page, white cards, Soft Sky sidebar, Store Yellow markers.
+# The base is white so that tables and inputs match the cards; assets/aisle.css tints the page.
+# Chart colours and CSS variables are defined in src/visualization/theme.py; the
+# reasoning is in docs/DESIGN_SYSTEM.md.
+
+[theme]
+base = "light"
+primaryColor = "#1F6FA8"            # Cloud Blue, ink step: 5.4:1 with white text (WCAG AA)
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#E8F3FA"
+textColor = "#253746"
+# Source Sans ships with Streamlit. Bahnschrift (Windows) and DIN Alternate (macOS)
+# are system fonts, so nothing is downloaded.
+font = "'Source Sans', 'Segoe UI', system-ui, -apple-system, sans-serif"
+headingFont = "Bahnschrift, 'DIN Alternate', 'Source Sans', 'Segoe UI', sans-serif"
+headingFontWeights = [700, 650, 650, 600, 600, 600]
+baseFontSize = 15
+baseRadius = "0.5rem"
+borderColor = "#D3E0E9"
+showWidgetBorder = true
+linkColor = "#1F6FA8"
+chartCategoricalColors = ["#398CCB", "#E2703A", "#12A87F", "#D99A00", "#D9659A", "#2F8A3B", "#6F5BC9", "#D1495B"]
+chartSequentialColors = ["#E3F0F9", "#CDE3F3", "#B4D5ED", "#99C6E6", "#7DB5DE", "#5FA3D5", "#398CCB", "#2873AE", "#1D5988", "#133D5E"]
+dataframeHeaderBackgroundColor = "#E8F3FA"
+dataframeHeaderTextColor = "#253746"
+dataframeBorderColor = "#DFE9F0"
+
+[theme.sidebar]
+backgroundColor = "#DEEEF9"         # Soft Sky: a step deeper than Sky White, so the sidebar stands apart from the page
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#253746"               # 10.3:1
+primaryColor = "#1F6FA8"            # 4.5:1
+borderColor = "#B9CEDC"
+linkColor = "#14527E"               # 7.0:1
+
+[global]
+# Filters persist across pages by re-assigning their session-state keys on
+# every run (see src/visualization/filters.py), which is the documented
+# pattern; it makes Streamlit's "default value + Session State" notice noisy.
+disableWidgetStateDuplicationWarning = true
+
+[server]
+# Only this computer can open the app.
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

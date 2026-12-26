@@ -1,0 +1,90 @@
+{
+  "_source": "Saved outputs of notebooks/amazon-sales-report.ipynb (fully executed v4). Cell numbers are 0-based notebook cell indices.",
+  "datasets": {
+    "amazon": {"rows": 128975, "unique_orders": 120378, "units": 116649, "recorded_amount": 78592678.30, "missing_amount": 7795, "unique_dates": 91, "date_min": "2022-03-31", "date_max": "2022-06-29"},
+    "international_full": {"rows": 18635},
+    "international": {"rows": 12353, "unique_customers": 157, "pieces": 16317, "gross_amount": 10852193.19, "missing_sku": 1417},
+    "may_2022": {"rows": 1330, "unique_sku": 1330},
+    "pnl_2021": {"rows": 1330, "unique_sku": 1330},
+    "product": {"rows": 9232, "unique_sku": 9169, "missing_sku": 59, "recorded_stock": 242386, "zero_stock_rows": 581},
+    "received_amount": {"rows": 4, "total": 5000},
+    "expense_detail": {"rows": 15},
+    "warehouse_pricing": {"rows": 4, "shiprocket_total": 42.0, "same_as_increff": 1, "below_increff": 2, "_note": "Totals and counts only. The single prices are rows of the dataset and are not stored here."}
+  },
+  "descriptive": {
+    "amazon_order_cancel_rate_pct": {"Amazon": 12.86, "Merchant": 17.54},
+    "intl_top_customer_share_pct": {"5": 31.92, "10": 44.54, "20": 58.60},
+    "product_kurta_stock_share_pct": 47.17,
+    "product_unique_designs": 1594,
+    "expense_reconciliation": {"gross": 8095, "pending": -3095, "net": 5000, "summary": 5000},
+    "tp2_tp1_exact_81pct": 1323,
+    "tp2_tp1_comparable": 1324
+  },
+  "statistical": {
+    "fulfilment_chi2": {"cell": 273, "contingency": {"Amazon": [72826, 10803], "Merchant": [29513, 6382]}, "chi2": 481.8432, "dof": 1, "cramers_v": 0.0635, "cancel_rate_pct": {"Amazon": 12.92, "Merchant": 17.78}},
+    "amount_kruskal": {"cell": 282, "n": 111306, "k": 8, "H": 48912.5742, "epsilon_squared": 0.4394, "significant_pairs": 25, "total_pairs": 28, "_note": "Printed Dunn matrix (cell 284) has 3 non-significant pairs (Blouse-Top, Saree-Set, Saree-Western Dress). Markdown cells 286/295 say 24/28 and also list Top-Western Dress, whose printed p_adj is 0.000000."},
+    "intl_spearman": {"cell": 289, "n": 157, "rho": -0.1397, "p_value": 0.08092916},
+    "intl_size_kruskal": {"cell": 292, "H": 150.5736, "epsilon_squared": 0.0120, "dunn_extended_standard": 0.026867, "group_counts": {"Extended": 182, "Free Size": 135, "Standard": 12027}},
+    "feature_screening": {"cell": 223, "n_significant": 13, "fulfilment_cramers_v": 0.062943},
+    "ship_state_chi2": {"cell": 225, "chi2": 108.127648, "dof": 27, "cramers_v": 0.048559}
+  },
+  "cancellation_exp1": {
+    "_eval": "Test set: June 2022 (34,294 orders, 4,957 cancelled). Train <= 2022-05-31 (85,230 orders).",
+    "train_rows": 85230, "test_rows": 34294, "test_positive": 4957,
+    "metrics": {
+      "Logistic Regression":          {"Accuracy": 0.8555, "Precision": 0.0000, "Recall": 0.0000, "F1-Score": 0.0000, "ROC-AUC": 0.5662, "PR-AUC": 0.1748},
+      "Balanced Logistic Regression": {"Accuracy": 0.6008, "Precision": 0.1729, "Recall": 0.4656, "F1-Score": 0.2522, "ROC-AUC": 0.5654, "PR-AUC": 0.1746},
+      "Random Forest":                {"Accuracy": 0.8555, "Precision": 0.0000, "Recall": 0.0000, "F1-Score": 0.0000, "ROC-AUC": 0.5385, "PR-AUC": 0.1591},
+      "Balanced Random Forest":       {"Accuracy": 0.7673, "Precision": 0.1691, "Recall": 0.1559, "F1-Score": 0.1623, "ROC-AUC": 0.5327, "PR-AUC": 0.1573},
+      "XGBoost":                      {"Accuracy": 0.8555, "Precision": 0.0000, "Recall": 0.0000, "F1-Score": 0.0000, "ROC-AUC": 0.5584, "PR-AUC": 0.1688},
+      "Balanced XGBoost":             {"Accuracy": 0.6127, "Precision": 0.1715, "Recall": 0.4386, "F1-Score": 0.2466, "ROC-AUC": 0.5575, "PR-AUC": 0.1692},
+      "SMOTE Logistic Regression":    {"Accuracy": 0.6330, "Precision": 0.1726, "Recall": 0.4055, "F1-Score": 0.2421, "ROC-AUC": 0.5567, "PR-AUC": 0.1721},
+      "SMOTE Random Forest":          {"Accuracy": 0.7811, "Precision": 0.1547, "Recall": 0.1152, "F1-Score": 0.1320, "ROC-AUC": 0.5208, "PR-AUC": 0.1508},
+      "SMOTE XGBoost":                {"Accuracy": 0.8555, "Precision": 0.0000, "Recall": 0.0000, "F1-Score": 0.0000, "ROC-AUC": 0.5289, "PR-AUC": 0.1584},
+      "SMOTE CatBoost":               {"Accuracy": 0.8444, "Precision": 0.1984, "Recall": 0.0252, "F1-Score": 0.0447, "ROC-AUC": 0.5359, "PR-AUC": 0.1627}
+    },
+    "confusion_matrices": {
+      "Logistic Regression": [[29337, 0], [4957, 0]],
+      "Balanced Logistic Regression": [[18296, 11041], [2649, 2308]],
+      "Random Forest": [[29337, 0], [4957, 0]],
+      "Balanced Random Forest": [[25540, 3797], [4184, 773]],
+      "XGBoost": [[29337, 0], [4957, 0]],
+      "Balanced XGBoost": [[18838, 10499], [2783, 2174]]
+    }
+  },
+  "cancellation_exp11": {
+    "_eval": "Validation set: May 2022 (39,215 orders, 5,484 cancelled). Train: April 2022, undersampled to 65:35 (19,217 orders). No test-set evaluation in the notebook.",
+    "train_rows_original": 45857, "train_rows_balanced": 19217, "val_rows": 39215, "test_rows": 34294,
+    "metrics": {
+      "Undersampled Logistic Regression":   {"Accuracy": 0.5975, "Precision": 0.1665, "Recall": 0.4690, "F1-Score": 0.2458, "ROC-AUC": 0.5562, "PR-AUC": 0.1619},
+      "Undersampled HistGradientBoosting":  {"Accuracy": 0.8546, "Precision": 0.1842, "Recall": 0.0115, "F1-Score": 0.0216, "ROC-AUC": 0.5491, "PR-AUC": 0.1616},
+      "Undersampled Random Forest":         {"Accuracy": 0.6314, "Precision": 0.1475, "Recall": 0.3421, "F1-Score": 0.2061, "ROC-AUC": 0.5114, "PR-AUC": 0.1467},
+      "SMOTENC HistGradientBoosting":       {"Accuracy": 0.8598, "Precision": 0.2273, "Recall": 0.0009, "F1-Score": 0.0018, "ROC-AUC": 0.5503, "PR-AUC": 0.1594},
+      "SMOTENC Logistic Regression":        {"Accuracy": 0.8599, "Precision": 0.2500, "Recall": 0.0009, "F1-Score": 0.0018, "ROC-AUC": 0.5507, "PR-AUC": 0.1593},
+      "SMOTENC Random Forest":              {"Accuracy": 0.8452, "Precision": 0.1680, "Recall": 0.0270, "F1-Score": 0.0465, "ROC-AUC": 0.5086, "PR-AUC": 0.1458}
+    }
+  },
+  "segmentation": {
+    "cell": 243,
+    "silhouette_by_k": {"2": 0.4320, "3": 0.2949, "4": 0.2988, "5": 0.3049, "6": 0.3365, "7": 0.3303, "8": 0.3228, "9": 0.3297, "10": 0.3266},
+    "k2_sizes": {"0": 54, "1": 103},
+    "k2_mean_gross": {"0": 158705.33, "1": 22156.36}
+  },
+  "forecasting": {
+    "cell": 268,
+    "n_months": 11,
+    "MAE": {"Naive": 271129.95, "Holt's Linear Trend": 434728.93, "Simple Exponential Smoothing": 455547.40, "Moving Average (3M)": 488436.68},
+    "RMSE": {"Naive": 368084.35, "Holt's Linear Trend": 514680.13, "Simple Exponential Smoothing": 513470.57, "Moving Average (3M)": 521036.99},
+    "MAPE": {"Naive": 33.96, "Holt's Linear Trend": 63.46, "Simple Exponential Smoothing": 74.06, "Moving Average (3M)": 76.03},
+    "adf_statistic": -0.810148, "adf_p_value": 0.816123
+  },
+  "pricing_clustering": {
+    "cell": 314,
+    "n_skus": 1293,
+    "silhouette_by_k": {"2": 0.4834, "3": 0.5624, "4": 0.5583, "5": 0.5781, "6": 0.5948, "7": 0.5436, "8": 0.5486, "9": 0.5565, "10": 0.5579},
+    "davies_bouldin_by_k": {"2": 0.8914, "3": 0.7438, "4": 0.6498, "5": 0.6579, "6": 0.6701, "7": 0.6584, "8": 0.5894, "9": 0.5792, "10": 0.4989},
+    "k5_sizes": {"0": 706, "1": 182, "2": 249, "3": 10, "4": 146},
+    "k5_avg_final_mrp": {"0": 1984.963, "1": 2239.352, "2": 2179.032, "3": 523.445, "4": 3652.904},
+    "pca_total_explained_pct": 76.09
+  }
+}

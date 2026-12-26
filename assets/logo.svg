@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="48" viewBox="0 0 212 48" role="img" aria-label="Aisle Analytics">
+  <rect width="48" height="48" rx="11" fill="#398CCB"/>
+  <path d="M24 17.5 33.2 40H14.8Z" fill="#F5C84C"/>
+  <path d="M19.6 8H23L14.9 40H7.2Z" fill="#FFFFFF"/>
+  <path d="M28.4 8H25L33.1 40H40.8Z" fill="#FFFFFF"/>
+  <path d="M10.9 29.4 18 27.4M14.6 19.2 20.6 17.9M37.1 29.4 30 27.4M33.4 19.2 27.4 17.9" stroke="#398CCB" stroke-width="2.2"/>
+  <g font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', system-ui, sans-serif">
+    <text x="61" y="24" font-size="25" font-weight="700" fill="#253746" textLength="82" lengthAdjust="spacing">AISLE</text>
+    <text x="61" y="43" font-size="16.5" font-weight="400" fill="#1F6FA8" textLength="122" lengthAdjust="spacing">ANALYTICS</text>
+  </g>
+</svg>

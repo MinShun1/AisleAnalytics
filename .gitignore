@@ -1,0 +1,46 @@
+# --- Python environments and caches ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- Dataset: download it from Kaggle, it is not redistributed (see Data/1_Raw/README.md) ---
+Data/1_Raw/*
+!Data/1_Raw/README.md
+Data/2_Processed/
+*.zip
+
+# --- Results that list single orders, customers or products ---
+# scripts/build_artifacts.py creates them from the dataset.
+artifacts/results/cancellation_exp1/
+artifacts/results/cancellation_exp11/
+artifacts/results/pricing_clustering/
+artifacts/results/segmentation/
+artifacts/results/statistical/
+# The notebook writes a table with customer names next to itself.
+notebooks/*.csv
+
+# --- Fitted models (about 240 MB, never loaded by the dashboard) ---
+artifacts/models/
+*.joblib
+catboost_info/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# --- OS, editors, personal settings ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.local
+*.local.*

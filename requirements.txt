@@ -1,0 +1,9 @@
+# Runtime dependencies for the dashboard only (Python 3.12).
+# The app reads processed data and pre-built result tables; it never trains
+# models, so the ML stack lives in requirements-build.txt.
+streamlit==1.67.0
+plotly==7.1.0
+pandas==2.2.2
+numpy==2.0.2
+pyarrow==26.0.1
+openpyxl==3.1.5
