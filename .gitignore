@@ -9,10 +9,10 @@ __pycache__/
 .ipynb_checkpoints/
 *.egg-info/
 
-# --- Dataset: download it from Kaggle, it is not redistributed (see Data/1_Raw/README.md) ---
-Data/1_Raw/*
-!Data/1_Raw/README.md
-Data/2_Processed/
+# --- Dataset: download it from Kaggle, it is not redistributed (see data/raw/README.md) ---
+data/raw/*
+!data/raw/README.md
+data/processed/
 *.zip
 
 # --- Results that list single orders, customers or products ---

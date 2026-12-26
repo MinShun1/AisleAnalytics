@@ -1,7 +1,7 @@
 # Aisle Analytics: Sky White page, white cards, Soft Sky sidebar, Store Yellow markers.
-# The base is white so that tables and inputs match the cards; assets/aisle.css tints the page.
+# The base is white so that tables and inputs match the cards; assets/style.css tints the page.
 # Chart colours and CSS variables are defined in src/visualization/theme.py; the
-# reasoning is in docs/DESIGN_SYSTEM.md.
+# reasoning is in docs/design_system.md.
 
 [theme]
 base = "light"

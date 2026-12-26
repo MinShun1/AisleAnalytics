@@ -27,7 +27,7 @@ from streamlit.delta_generator import DeltaGenerator
 from src.analysis.amazon import Period
 from src.config import OUTCOME_ORDER
 from src.data import app_cache
-from src.utils.helpers import fmt_month
+from src.utils.formatting import fmt_month
 
 AMZ = "f_amz_"
 INTL = "f_intl_"

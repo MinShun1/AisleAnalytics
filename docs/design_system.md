@@ -41,7 +41,7 @@ data holds delivery addresses, not stores.
 ## 3. Tokens
 
 Colours are defined once, in `src/visualization/theme.py`, and reach the stylesheet
-(`assets/aisle.css`) as CSS variables. Contrast ratios are WCAG 2.
+(`assets/style.css`) as CSS variables. Contrast ratios are WCAG 2.
 
 | Token | Hex | Use | Contrast |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Colours are defined once, in `src/visualization/theme.py`, and reach the stylesh
 **Store directory.** The Shop Floor board is blue (`#14527E`, slats `#1F6FA8`); the Back of Store board is slate
 (`#152330`, slats `#40586B`) behind a strip of yellow floor tape. Hover darkens the slat, so white text only gains
 contrast. All text on both boards is at least 4.5:1, which `tests/test_design.py` checks. The seven pictograms were
-drawn for this project and live in `src/visualization/directory.py`.
+drawn for this project and live in `src/visualization/store_directory.py`.
 
 **Charts.** One series is always Cloud Blue. Several series use a fixed order that follows the entity,
 never its rank: `#398CCB #E2703A #12A87F #D99A00 #D9659A #2F8A3B #6F5BC9 #D1495B`. The order was checked

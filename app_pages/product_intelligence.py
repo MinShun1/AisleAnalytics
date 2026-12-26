@@ -7,7 +7,7 @@ from src.analysis import amazon as am
 from src.analysis import descriptive as d
 from src.config import AMAZON_SIZE_ORDER, INVENTORY_SIZE_ORDER
 from src.data import app_cache
-from src.utils.helpers import fmt_inr, fmt_int, fmt_num, fmt_pct, fmt_rate
+from src.utils.formatting import fmt_inr, fmt_int, fmt_num, fmt_pct, fmt_rate
 from src.visualization import amazon_ui as aui
 from src.visualization import charts as ch
 from src.visualization import components as ui

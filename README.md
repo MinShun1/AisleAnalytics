@@ -4,7 +4,7 @@
 
 An interactive business-intelligence dashboard for an Indian apparel seller. It covers Amazon.in sales, international wholesale, inventory and pricing, and is laid out like the management office of a large store: seven numbered departments, each with its own aisle sign.
 
-![Store Operations, the executive overview](docs/screenshots/1-executive-overview.png)
+![Store Operations, the executive overview](docs/screenshots/executive_overview.png)
 
 **Contents:** [Project overview](#project-overview) · [Key features](#key-features) · [Tech stack](#tech-stack) · [Project structure](#project-structure) · [Installation and setup](#installation-and-setup) · [How to run](#how-to-run) · [Configuration](#configuration) · [Methodology notes](#methodology-notes) · [Important notes](#important-notes)
 
@@ -14,7 +14,7 @@ An interactive business-intelligence dashboard for an Indian apparel seller. It 
 
 The seller's data sits in seven separate exports with different formats, spellings and gaps. Simple questions, such as *are we growing?* or *where do orders go wrong?*, take manual work and are easy to answer wrongly. Aisle Analytics brings the exports into one dashboard with shared filters, fair period comparisons and visible data quality.
 
-It began as a reproduction of an exploratory [Jupyter notebook](notebooks/amazon-sales-report.ipynb). That analysis, with its hypothesis tests and machine-learning experiments, is kept, checked against the notebook's own outputs, and shown as supporting evidence.
+It began as a reproduction of an exploratory [Jupyter notebook](notebooks/amazon_sales_report.ipynb). That analysis, with its hypothesis tests and machine-learning experiments, is kept, checked against the notebook's own outputs, and shown as supporting evidence.
 
 **What the data shows** (no filters; Amazon.in 31 Mar – 29 Jun 2022, wholesale Jun 2021 – May 2022)
 
@@ -28,13 +28,13 @@ It began as a reproduction of an exploratory [Jupyter notebook](notebooks/amazon
 
 | Aisle | Department | What it covers |
 |---|---|---|
-| 1 | [**Store Operations**](docs/screenshots/1-executive-overview.png) | Headline KPIs, sales trend, order outcomes, automated insights |
-| 2 | [**Sales Floor**](docs/screenshots/2-sales-performance.png) | Trend explorer, weekday profile, state and city drill-down, channels and segments |
-| 3 | [**Product Department**](docs/screenshots/3-product-intelligence.png) | Category focus, size curves, style leaderboard, SKU Pareto curve, stock against demand |
-| 4 | [**Service Desk**](docs/screenshots/4-orders-cancellations.png) | Cancellation and return drivers, χ² and Kruskal-Wallis tests, cancellation-prediction experiments |
-| 5 | [**Customer Insights**](docs/screenshots/5-wholesale-customers.png) | Wholesale customers, concentration, K-Means segments, one-step-ahead forecasting |
-| 6 | [**Back Office**](docs/screenshots/6-finance-operations.png) | Receipts and expenses, warehouse tariffs, pricing reference |
-| 7 | [**Quality Control**](docs/screenshots/7-data-quality.png) | Data-quality checks, comparison with the notebook, KPI glossary, data dictionary |
+| 1 | [**Store Operations**](docs/screenshots/executive_overview.png) | Headline KPIs, sales trend, order outcomes, automated insights |
+| 2 | [**Sales Floor**](docs/screenshots/sales_performance.png) | Trend explorer, weekday profile, state and city drill-down, channels and segments |
+| 3 | [**Product Department**](docs/screenshots/product_intelligence.png) | Category focus, size curves, style leaderboard, SKU Pareto curve, stock against demand |
+| 4 | [**Service Desk**](docs/screenshots/orders_cancellations.png) | Cancellation and return drivers, χ² and Kruskal-Wallis tests, cancellation-prediction experiments |
+| 5 | [**Customer Insights**](docs/screenshots/wholesale_customers.png) | Wholesale customers, concentration, K-Means segments, one-step-ahead forecasting |
+| 6 | [**Back Office**](docs/screenshots/finance_operations.png) | Receipts and expenses, warehouse tariffs, pricing reference |
+| 7 | [**Quality Control**](docs/screenshots/data_quality_methodology.png) | Data-quality checks, comparison with the notebook, KPI glossary, data dictionary |
 
 - **Shared filters** on the four Amazon pages: period, category, outcome, fulfilment, state, size, channel and more. They persist from page to page.
 - **Fair comparisons.** Periods are compared by daily averages over complete days only.
@@ -46,20 +46,20 @@ It began as a reproduction of an exploratory [Jupyter notebook](notebooks/amazon
 <summary><b>More screenshots</b> (click to expand)</summary>
 
 **Period comparison:** May 2022 against April
-![Store Operations, May 2022](docs/screenshots/0-overview-may-comparison.png)
+![Store Operations, May 2022](docs/screenshots/executive_overview_may_2022.png)
 
 **Sales Floor**
-![Sales Floor](docs/screenshots/2-sales-performance.png)
+![Sales Floor](docs/screenshots/sales_performance.png)
 
 **Product Department**
-![Product Department](docs/screenshots/3-product-intelligence.png)
+![Product Department](docs/screenshots/product_intelligence.png)
 
 **Service Desk**
-![Service Desk](docs/screenshots/4-orders-cancellations.png)
+![Service Desk](docs/screenshots/orders_cancellations.png)
 
 **Drill-downs:** the cities of a state (left), and one style in detail (right)
 
-<img src="docs/screenshots/drill-down-state.png" width="32%" alt="Cities of the selected state"> <img src="docs/screenshots/drill-down-style.png" width="62%" alt="Key figures, weekly trend and size mix of the selected style">
+<img src="docs/screenshots/drill_down_state.png" width="32%" alt="Cities of the selected state"> <img src="docs/screenshots/drill_down_style.png" width="62%" alt="Key figures, weekly trend and size mix of the selected style">
 
 </details>
 
@@ -90,9 +90,9 @@ AisleAnalytics/
 │   ├── visualization/        Theme, charts, filters, page components
 │   └── utils/                Formatting, CSV and Excel export
 ├── assets/                   Logo and stylesheet
-├── Data/
-│   ├── 1_Raw/                Put the downloaded dataset here
-│   └── 2_Processed/          Cleaned data, created on your computer by the build script
+├── data/
+│   ├── raw/                  Put the downloaded dataset here
+│   └── processed/            Cleaned data, created on your computer by the build script
 ├── artifacts/results/        Statistics and model results; most are created by the build script
 ├── scripts/build_artifacts.py  Fills the two folders above from the raw data
 ├── notebooks/                The original analysis
@@ -132,7 +132,7 @@ The commands below call the environment's own Python, `.venv\Scripts\python.exe`
 **4. Get the dataset.** This repository does not redistribute it, so download it from its source:
 
 1. Download the [E-Commerce Sales Dataset from Kaggle](https://www.kaggle.com/datasets/thedevastator/unlock-profits-with-e-commerce-sales-data). A free account is required. The original contributor is **ANil**. The original data.world source page is no longer accessible.
-2. Put the downloaded zip, or its seven CSV files, in `Data/1_Raw/`. The [instructions there](Data/1_Raw/README.md) list the file names.
+2. Put the downloaded zip, or its seven CSV files, in `data/raw/`. The [instructions there](data/raw/README.md) list the file names.
 
 ## How to run
 
@@ -156,7 +156,7 @@ The app cleans the raw files itself, so the first page takes a few seconds longe
 | `Failed to fetch dynamically imported module` | The browser still holds the page of another Streamlit app that used the same address. Press `Ctrl+F5`. If it comes back, make sure you start the app with the command above |
 | *Filename too long* or `WinError 206` | Move the project to a short path, such as `C:\dev\AisleAnalytics` |
 | `CERTIFICATE_VERIFY_FAILED` from pip | An antivirus or proxy inspects HTTPS. Pass its certificate with `--cert <file>` |
-| "Data not available" | The dataset is not in `Data/1_Raw/` yet, or a file is missing. See step 4 of the installation |
+| "Data not available" | The dataset is not in `data/raw/` yet, or a file is missing. See step 4 of the installation |
 | "Statistical results are not available" | The results have not been built yet. See [Rebuilding from the raw data](#rebuilding-from-the-raw-data) |
 
 ### Tests
@@ -172,9 +172,9 @@ Expected result: 67 passed, after the build described below. Without the dataset
 
 ### Rebuilding from the raw data
 
-This repeats the cleaning, the statistical tests and the ML experiments. It fills `Data/2_Processed/` and `artifacts/results/`, which the app then reads. The results that list single orders, customers or products are not in the repository, so the sections that show them stay empty until you do this.
+This repeats the cleaning, the statistical tests and the ML experiments. It fills `data/processed/` and `artifacts/results/`, which the app then reads. The results that list single orders, customers or products are not in the repository, so the sections that show them stay empty until you do this.
 
-With the dataset in `Data/1_Raw/`, install `requirements-dev.txt` as shown above, then run:
+With the dataset in `data/raw/`, install `requirements-dev.txt` as shown above, then run:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\build_artifacts.py
@@ -194,7 +194,7 @@ If you prefer to work in an activated environment, run `.\.venv\Scripts\Activate
 |---|---|
 | Theme colours, fonts and server | [`.streamlit/config.toml`](.streamlit/config.toml) |
 | Paths, order-outcome mapping, state names, minimum volume | [`src/config.py`](src/config.py) |
-| Design rules | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) |
+| Design rules | [`docs/design_system.md`](docs/design_system.md) |
 
 All paths are relative to the project folder, so it runs from any location.
 

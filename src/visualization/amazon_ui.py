@@ -12,7 +12,7 @@ from streamlit.delta_generator import DeltaGenerator
 from src.analysis import amazon as am
 from src.data import app_cache
 from src.utils.export import excel_report
-from src.utils.helpers import fmt_delta_pct, fmt_delta_pp, fmt_inr, fmt_int, fmt_rate
+from src.utils.formatting import fmt_delta_pct, fmt_delta_pp, fmt_inr, fmt_int, fmt_rate
 from src.visualization import components as ui
 from src.visualization import filters
 from src.visualization.departments import Department

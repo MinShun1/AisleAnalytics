@@ -4,7 +4,7 @@ Pages import data from here only.
 
 * Processed parquet files are used once scripts/build_artifacts.py has created
   them. Until then the preprocessing pipeline runs from the raw Kaggle data in
-  Data/1_Raw/.
+  data/raw/.
 * Base frames and views are cached with ``st.cache_resource`` (no copy per
   call). **They are shared and must be treated as immutable**: every filter
   or derivation in the app returns a new frame.

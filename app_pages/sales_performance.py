@@ -3,7 +3,7 @@ and channel / segment comparison for the Amazon.in channel."""
 import streamlit as st
 
 from src.analysis import amazon as am
-from src.utils.helpers import fmt_inr, fmt_int, fmt_rate
+from src.utils.formatting import fmt_inr, fmt_int, fmt_rate
 from src.visualization import amazon_ui as aui
 from src.visualization import charts as ch
 from src.visualization import components as ui

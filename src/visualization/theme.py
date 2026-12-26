@@ -1,6 +1,6 @@
 """Design tokens, the Plotly chart template and the stylesheet loader.
 
-One place defines the look of Aisle Analytics (see docs/DESIGN_SYSTEM.md):
+One place defines the look of Aisle Analytics (see docs/design_system.md):
 
 * Brand — Cloud Blue, Sky White, Store Yellow, Deep Navy. White on Cloud Blue
   is 3.6:1, so it is used for large text and marks only; ``BLUE_INK`` is the
@@ -12,7 +12,7 @@ One place defines the look of Aisle Analytics (see docs/DESIGN_SYSTEM.md):
 * Sequential — one blue hue, light → dark. Diverging — blue ↔ red with a gray
   midpoint.
 
-``assets/aisle.css`` reads the tokens as CSS variables. The app runs in a
+``assets/style.css`` reads the tokens as CSS variables. The app runs in a
 single light theme, so charts can use fixed colours.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 import plotly.graph_objects as go
 import plotly.io as pio
 
-STYLESHEET = Path(__file__).resolve().parents[2] / "assets" / "aisle.css"
+STYLESHEET = Path(__file__).resolve().parents[2] / "assets" / "style.css"
 
 # ---------------------------------------------------------------------------
 # Tokens
@@ -131,7 +131,7 @@ register_template()
 # ---------------------------------------------------------------------------
 @lru_cache(maxsize=1)
 def stylesheet() -> str:
-    """``assets/aisle.css`` with the tokens above as CSS variables."""
+    """``assets/style.css`` with the tokens above as CSS variables."""
     tokens = {"cloud": CLOUD, "blue-ink": BLUE_INK, "sky": SKY, "page": PAGE, "yellow": YELLOW,
               "yellow-tint": YELLOW_TINT, "yellow-ink": YELLOW_INK, "navy": NAVY, "ink": INK, "ink2": INK_2,
               "surface": SURFACE, "border": BORDER, "good": "#1E7B34", "bad": "#B3363A",

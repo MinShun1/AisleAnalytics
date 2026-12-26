@@ -1,5 +1,5 @@
 {
-  "_source": "Saved outputs of notebooks/amazon-sales-report.ipynb (fully executed v4). Cell numbers are 0-based notebook cell indices.",
+  "_source": "Saved outputs of notebooks/amazon_sales_report.ipynb (fully executed v4). Cell numbers are 0-based notebook cell indices.",
   "datasets": {
     "amazon": {"rows": 128975, "unique_orders": 120378, "units": 116649, "recorded_amount": 78592678.30, "missing_amount": 7795, "unique_dates": 91, "date_min": "2022-03-31", "date_max": "2022-06-29"},
     "international_full": {"rows": 18635},

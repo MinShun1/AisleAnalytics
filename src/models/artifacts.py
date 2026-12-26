@@ -1,7 +1,7 @@
 """Save and load build artifacts.
 
 Layout (.gitignore lists what stays out of the repository):
-    Data/2_Processed/<dataset>.parquet       processed analysis DataFrames
+    data/processed/<dataset>.parquet       processed analysis DataFrames
     artifacts/results/<bundle>/<table>.parquet
     artifacts/results/<bundle>/meta.json     scalars, dicts, small lists
     artifacts/models/<bundle>/<model>.joblib fitted estimators

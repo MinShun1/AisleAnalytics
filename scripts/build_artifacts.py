@@ -5,7 +5,7 @@
 
 Steps
   1. Read the raw zip and reproduce the notebook's preprocessing.
-  2. Save processed DataFrames to Data/2_Processed/.
+  2. Save processed DataFrames to data/processed/.
   3. Re-run the statistical tests and all model experiments with the
      notebook's exact configurations, splits and seeds.
   4. Save tables/metadata to artifacts/results/ and models to artifacts/models/.
@@ -253,7 +253,7 @@ def main() -> int:
     SAVE_MODELS = args.save_models
     start = time.time()
 
-    log("Reading the raw Kaggle data from Data/1_Raw/ ...")
+    log("Reading the raw Kaggle data from data/raw/ ...")
     try:
         data = build_analysis_data(read_raw())
     except DatasetNotFoundError as exc:

@@ -15,7 +15,7 @@ import streamlit as st  # noqa: E402
 ASSETS = ROOT / "assets"
 st.set_page_config(
     page_title="Aisle Analytics",
-    page_icon=str(ASSETS / "logo_icon.svg"),
+    page_icon=str(ASSETS / "logo_mark.svg"),
     layout="wide",
     initial_sidebar_state="auto",      # open on desktops, tucked away on phones
 )
@@ -24,11 +24,11 @@ from src.config import KAGGLE_URL  # noqa: E402
 from src.visualization import components as ui  # noqa: E402
 from src.visualization import filters  # noqa: E402
 from src.visualization.departments import DEPARTMENTS  # noqa: E402
-from src.visualization.directory import store_directory  # noqa: E402
+from src.visualization.store_directory import store_directory  # noqa: E402
 
 ui.inject_css()
 filters.keep_alive()   # filter selections persist across pages
-st.logo(str(ASSETS / "logo.svg"), icon_image=str(ASSETS / "logo_icon.svg"), size="large")
+st.logo(str(ASSETS / "logo.svg"), icon_image=str(ASSETS / "logo_mark.svg"), size="large")
 
 # Not named "pages/": Streamlit's legacy auto-discovery of that folder can run a
 # page without this entry point on a direct URL load (no theme CSS, no shared state).

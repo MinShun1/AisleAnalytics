@@ -6,7 +6,7 @@ import streamlit as st
 from src.analysis import descriptive as d
 from src.config import MARKETPLACE_COLS
 from src.data import app_cache
-from src.utils.helpers import fmt_int, fmt_num, fmt_pct
+from src.utils.formatting import fmt_int, fmt_num, fmt_pct
 from src.visualization import charts as ch
 from src.visualization import components as ui
 from src.visualization import departments as dept

@@ -15,7 +15,7 @@ from src.models import artifacts as art  # noqa: E402
 
 
 def processed_analysis_data() -> AnalysisData:
-    """The analysis frames as stored in Data/2_Processed/ (no raw data needed)."""
+    """The analysis frames as stored in data/processed/ (no raw data needed)."""
     frames = {name: art.load_processed(name) for name in DATASETS}
     # The notebook's `amazon` variable kept Date as the raw '%m-%d-%y' string.
     source = frames["amazon"].assign(Date=frames["amazon"]["Date"].dt.strftime("%m-%d-%y"))
@@ -24,7 +24,7 @@ def processed_analysis_data() -> AnalysisData:
 
 @pytest.fixture(scope="session")
 def data() -> AnalysisData:
-    """Built from the raw Kaggle data when it is in Data/1_Raw/, otherwise
+    """Built from the raw Kaggle data when it is in data/raw/, otherwise
     loaded from the processed files, if they have been built. Either way the
     same notebook reference values are checked."""
     if not check_raw_data():
@@ -39,7 +39,7 @@ def raw_data() -> AnalysisData:
     """Only for tests of the raw-data pipeline itself."""
     problems = check_raw_data()
     if problems:
-        pytest.skip("Raw Kaggle data not in Data/1_Raw/ (not committed; see README → Rebuilding from the raw data).")
+        pytest.skip("Raw Kaggle data not in data/raw/ (not committed; see README → Rebuilding from the raw data).")
     return build_analysis_data(read_raw())
 
 

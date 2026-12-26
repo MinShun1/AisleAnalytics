@@ -3,7 +3,7 @@ import re
 
 from src.config import PROJECT_ROOT
 from src.visualization import departments as dp
-from src.visualization import directory
+from src.visualization import store_directory as directory
 from src.visualization import theme as t
 
 

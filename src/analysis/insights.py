@@ -15,7 +15,7 @@ import pandas as pd
 
 from src.analysis import amazon as am
 from src.analysis.inference import two_proportion_ztest
-from src.utils.helpers import fmt_inr, fmt_pct
+from src.utils.formatting import fmt_inr, fmt_pct
 
 MIN_ORDERS = 300          # minimum orders in a slice before any insight is made
 MIN_GROUP_ORDERS = 200    # minimum orders per group for rate comparisons

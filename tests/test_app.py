@@ -40,7 +40,7 @@ def test_entrypoint_runs(data):
 
 
 def test_amazon_filter_changes_kpis(data):
-    at = _run("app_pages/2_Sales_Performance.py")
+    at = _run("app_pages/sales_performance.py")
     before = _metric(at, "Orders").value
     at.multiselect(key="f_amz_fulfilment").select("Merchant")
     at.run()
@@ -49,7 +49,7 @@ def test_amazon_filter_changes_kpis(data):
 
 
 def test_period_preset_sets_range_and_enables_deltas(data):
-    at = _run("app_pages/1_Executive_Overview.py")
+    at = _run("app_pages/executive_overview.py")
     assert not _metric(at, "Net order value").delta              # all data: no comparison period
     at.selectbox(key="f_amz_preset").select("May 2022")
     at.run()
@@ -60,7 +60,7 @@ def test_period_preset_sets_range_and_enables_deltas(data):
 
 
 def test_reset_clears_filters(data):
-    at = _run("app_pages/1_Executive_Overview.py")
+    at = _run("app_pages/executive_overview.py")
     full = _metric(at, "Orders").value
     at.multiselect(key="f_amz_category").select("Set")
     at.selectbox(key="f_amz_preset").select("June 2022 (to 29 Jun)")
@@ -74,7 +74,7 @@ def test_reset_clears_filters(data):
 
 
 def test_empty_selection_warns_instead_of_failing(data):
-    at = _run("app_pages/4_Orders_Cancellations.py")
+    at = _run("app_pages/orders_cancellations.py")
     at.multiselect(key="f_amz_category").select("Dupatta")
     at.multiselect(key="f_amz_outcome").select("Returned")
     at.run()
@@ -83,7 +83,7 @@ def test_empty_selection_warns_instead_of_failing(data):
 
 
 def test_driver_controls_rerun(data):
-    at = _run("app_pages/4_Orders_Cancellations.py")
+    at = _run("app_pages/orders_cancellations.py")
     at.selectbox(key="oc_dim").select("fulfilment")
     at.slider(key="oc_min").set_value(1000)
     at.run()
@@ -91,14 +91,14 @@ def test_driver_controls_rerun(data):
 
 
 def test_experiment_toggle(data):
-    at = _run("app_pages/4_Orders_Cancellations.py")
+    at = _run("app_pages/orders_cancellations.py")
     at.radio(key="amz_exp").set_value(at.radio(key="amz_exp").options[1])
     at.run()
     assert not at.exception, _exceptions(at)
 
 
 def test_wholesale_customer_filter_changes_kpis(data):
-    at = _run("app_pages/5_International_Customers.py")
+    at = _run("app_pages/wholesale_customers.py")
     before = _metric(at, "Customers").value
     first = at.multiselect(key="f_intl_customers").options[0]
     at.multiselect(key="f_intl_customers").select(first)
@@ -113,8 +113,8 @@ def test_pages_degrade_without_artifacts(data, tmp_path, monkeypatch):
     monkeypatch.setattr(art, "RESULTS_DIR", tmp_path)
     st.cache_resource.clear()
     try:
-        for page in ["app_pages/1_Executive_Overview.py", "app_pages/4_Orders_Cancellations.py",
-                     "app_pages/5_International_Customers.py", "app_pages/7_Data_Quality_Methodology.py"]:
+        for page in ["app_pages/executive_overview.py", "app_pages/orders_cancellations.py",
+                     "app_pages/wholesale_customers.py", "app_pages/data_quality_methodology.py"]:
             at = _run(page)
             assert not at.exception, (page, _exceptions(at))
             assert any("not available" in i.value for i in at.info), page

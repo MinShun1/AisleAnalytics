@@ -10,7 +10,7 @@ from src.config import DISPLAY_STATE_MAPPING, OUTCOME_BY_STATUS
 from src.data import app_cache
 from src.data.app_cache import DATASETS
 from src.data.dictionary import COLUMN_DESCRIPTIONS, DATASET_INFO, KPI_GLOSSARY, METHODOLOGY_NOTES
-from src.utils.helpers import fmt_int, fmt_rate
+from src.utils.formatting import fmt_int, fmt_rate
 from src.visualization import charts as ch
 from src.visualization import components as ui
 from src.visualization import departments as dept

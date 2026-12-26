@@ -1,7 +1,7 @@
 """Read the seven raw Kaggle CSVs.
 
 The raw data is not part of the repository (its licence is unclear). Download
-the dataset from Kaggle and put it in ``Data/1_Raw/`` as either
+the dataset from Kaggle and put it in ``data/raw/`` as either
 
 * the downloaded ``.zip`` archive, under any name, or
 * the seven extracted ``.csv`` files (sub-folders are fine).
@@ -83,7 +83,7 @@ def find_raw_data(raw_dir: Path = RAW_DIR) -> tuple[RawSource | None, list[str]]
 
 
 def _missing_message(raw_dir: Path) -> str:
-    return (f"Raw dataset not found in 'Data/{raw_dir.name}/'. Download it from {KAGGLE_URL} and put the "
+    return (f"Raw dataset not found in 'data/{raw_dir.name}/'. Download it from {KAGGLE_URL} and put the "
             "downloaded .zip (any name) or its seven CSV files there.")
 
 

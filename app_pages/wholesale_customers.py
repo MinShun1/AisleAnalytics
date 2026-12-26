@@ -8,7 +8,7 @@ import streamlit as st
 from src.analysis import descriptive as d
 from src.analysis import wholesale as ws
 from src.data import app_cache
-from src.utils.helpers import effect_label, fmt_compact, fmt_date, fmt_int, fmt_month, fmt_num, fmt_p, fmt_pct, fmt_rate
+from src.utils.formatting import effect_label, fmt_compact, fmt_date, fmt_int, fmt_month, fmt_num, fmt_p, fmt_pct, fmt_rate
 from src.visualization import charts as ch
 from src.visualization import components as ui
 from src.visualization import departments as dept

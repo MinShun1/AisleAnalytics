@@ -1,7 +1,7 @@
 """Reusable Streamlit building blocks of the Aisle Analytics design system:
 aisle sign (page header), shelf labels (KPIs), cards, briefing panel, method
 cards for hypothesis tests, checklists, tables, charts, downloads, and
-empty/missing-data states. Styles live in ``assets/aisle.css``."""
+empty/missing-data states. Styles live in ``assets/style.css``."""
 from __future__ import annotations
 
 import html
@@ -310,7 +310,7 @@ def require_data() -> None:
     problem = app_cache.data_problem()
     if problem:
         st.error(f"**Data not available.** {problem}", icon=":material/error:")
-        st.markdown("The dataset is not part of the repository. Once it is in `Data/1_Raw/`, reload this page "
+        st.markdown("The dataset is not part of the repository. Once it is in `data/raw/`, reload this page "
                     "(README → *Installation and setup*, step 4).")
         st.stop()
 

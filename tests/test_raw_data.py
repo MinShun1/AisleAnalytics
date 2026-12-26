@@ -1,7 +1,7 @@
 """The raw Kaggle data is not committed. These tests cover finding it in
-Data/1_Raw/ (always run, on tiny stand-in files) and the full raw → processed
+data/raw/ (always run, on tiny stand-in files) and the full raw → processed
 pipeline (runs only after the dataset has been downloaded, and needs the files
-that scripts/build_artifacts.py stores in Data/2_Processed/)."""
+that scripts/build_artifacts.py stores in data/processed/)."""
 import io
 import zipfile
 

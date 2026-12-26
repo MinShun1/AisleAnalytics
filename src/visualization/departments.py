@@ -28,12 +28,12 @@ ZONES = {
     "back": ("Back of Store", "Wholesale, finance, data"),
 }
 
-STORE_OPS = Department(1, "Store Operations", "Executive overview", "1_Executive_Overview.py", "floor")
-SALES = Department(2, "Sales Floor", "Sales performance", "2_Sales_Performance.py", "floor")
-PRODUCTS = Department(3, "Product Department", "Product intelligence", "3_Product_Intelligence.py", "floor")
-SERVICE = Department(4, "Service Desk", "Orders & cancellations", "4_Orders_Cancellations.py", "floor")
-CUSTOMERS = Department(5, "Customer Insights", "Wholesale customers", "5_International_Customers.py", "back")
-BACK_OFFICE = Department(6, "Back Office", "Finance & operations", "6_Finance_Operations.py", "back")
-QUALITY = Department(7, "Quality Control", "Data quality & methodology", "7_Data_Quality_Methodology.py", "back")
+STORE_OPS = Department(1, "Store Operations", "Executive overview", "executive_overview.py", "floor")
+SALES = Department(2, "Sales Floor", "Sales performance", "sales_performance.py", "floor")
+PRODUCTS = Department(3, "Product Department", "Product intelligence", "product_intelligence.py", "floor")
+SERVICE = Department(4, "Service Desk", "Orders & cancellations", "orders_cancellations.py", "floor")
+CUSTOMERS = Department(5, "Customer Insights", "Wholesale customers", "wholesale_customers.py", "back")
+BACK_OFFICE = Department(6, "Back Office", "Finance & operations", "finance_operations.py", "back")
+QUALITY = Department(7, "Quality Control", "Data quality & methodology", "data_quality_methodology.py", "back")
 
 DEPARTMENTS = [STORE_OPS, SALES, PRODUCTS, SERVICE, CUSTOMERS, BACK_OFFICE, QUALITY]

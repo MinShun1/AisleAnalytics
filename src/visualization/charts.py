@@ -18,7 +18,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-from src.utils.helpers import fmt_compact
+from src.utils.formatting import fmt_compact
 from src.visualization import theme as t
 
 # Theme colours under short names, for pages that import only this module.

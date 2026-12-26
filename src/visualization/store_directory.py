@@ -1,7 +1,7 @@
 """The store directory: the sidebar navigation, drawn as two hanging signboards.
 
 Each department is a native ``st.page_link``, so a page change keeps the
-session and its filters. The look is in ``assets/aisle.css``; this module adds
+session and its filters. The look is in ``assets/style.css``; this module adds
 what CSS cannot know, the aisle numbers and pictograms.
 """
 from __future__ import annotations

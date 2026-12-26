@@ -9,7 +9,7 @@ from src.analysis import insights as ins
 from src.analysis import wholesale as ws
 from src.data import app_cache
 from src.data.validation import metrics_vs_notebook
-from src.utils.helpers import effect_label, fmt_compact, fmt_inr, fmt_int, fmt_num, fmt_pct, fmt_rate
+from src.utils.formatting import effect_label, fmt_compact, fmt_inr, fmt_int, fmt_num, fmt_pct, fmt_rate
 from src.visualization import amazon_ui as aui
 from src.visualization import charts as ch
 from src.visualization import components as ui
